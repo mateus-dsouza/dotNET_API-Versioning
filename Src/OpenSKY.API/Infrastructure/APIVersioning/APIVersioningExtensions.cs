@@ -10,9 +10,27 @@ public static class APIVersioningExtensions
 {
     public static IServiceCollection AddVersioning(this IServiceCollection services)
     {
+        services.AddApiVersioning(options =>
+        {
+            options.AssumeDefaultVersionWhenUnspecified = true;
+            options.DefaultApiVersion = ApiVersionConstants.V1; //same as ApiVersion.Default
+            options.ReportApiVersions = true;
+            options.ApiVersionReader = new UrlSegmentApiVersionReader();
+        })
+        .AddMvc(options =>
+        {
+            options.Conventions.Add(new VersionByNamespaceConvention());
+        })
+        .AddApiExplorer(options =>
+        {
+            options.GroupNameFormat = "'v'VVV";
+            options.SubstituteApiVersionInUrl = true;
+        })
+        .EnableApiVersionBinding();
+
         foreach (var apiVersion in ApiVersionConstants.AsList())
         {
-            var documentName = $"v{apiVersion}";
+            var documentName = $"v{apiVersion.MajorVersion}";
 
             services.Configure<ScalarOptions>(options => options.AddDocument(documentName));
             services.AddOpenApi(documentName, options =>
@@ -38,25 +56,6 @@ public static class APIVersioningExtensions
             });
         }
 
-        services.AddApiVersioning(options =>
-        {
-            options.AssumeDefaultVersionWhenUnspecified = true;
-            options.DefaultApiVersion = ApiVersionConstants.V1; //same as ApiVersion.Default
-            options.ReportApiVersions = true;
-            options.ApiVersionReader = new UrlSegmentApiVersionReader();
-        })
-        .AddMvc(options =>
-        {
-            options.Conventions.Add(new VersionByNamespaceConvention());
-        })
-        .AddApiExplorer(options =>
-        {
-            options.GroupNameFormat = "'v'VVV";
-            options.SubstituteApiVersionInUrl = true;
-        })
-        .EnableApiVersionBinding();
-
         return services;
     }
-
 }
