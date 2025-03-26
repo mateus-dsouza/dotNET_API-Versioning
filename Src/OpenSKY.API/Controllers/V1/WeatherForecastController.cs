@@ -11,6 +11,7 @@ namespace OpenSKY.API.Controllers.V1;
 [Route("api/v{version:apiVersion}/[controller]")]
 [Produces(MediaTypeNames.Application.Json)]
 [Consumes(MediaTypeNames.Application.Json)]
+[Tags("Controller")]
 public class WeatherForecastController : ControllerBase
 {
     private readonly IWeatherForecastService _weatherForecastService;

@@ -1,18 +1,47 @@
-using System;
 using Asp.Versioning;
+using Asp.Versioning.ApiExplorer;
 using Asp.Versioning.Conventions;
+using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Scalar.AspNetCore;
 
 namespace OpenSKY.API.Infrastructure.APIVersioning;
 
 public static class APIVersioningExtensions
 {
-
     public static IServiceCollection AddVersioning(this IServiceCollection services)
     {
+        foreach (var apiVersion in ApiVersionConstants.AsList())
+        {
+            var documentName = $"v{apiVersion}";
+
+            services.Configure<ScalarOptions>(options => options.AddDocument(documentName));
+            services.AddOpenApi(documentName, options =>
+            {
+                options.AddDocumentTransformer((document, context, _) =>
+                {
+                    var descriptionProvider = context.ApplicationServices
+                        .GetRequiredService<IApiVersionDescriptionProvider>();
+                    var versionDescription = descriptionProvider.ApiVersionDescriptions
+                        .FirstOrDefault(x => x.GroupName == documentName);
+
+                    document.Info.Version = versionDescription?.ApiVersion.ToString();
+
+                    return Task.CompletedTask;
+                });
+
+                options.AddOperationTransformer((operation, context, _) =>
+                {
+                    operation.Deprecated = context.Description.IsDeprecated();
+
+                    return Task.CompletedTask;
+                });
+            });
+        }
+
         services.AddApiVersioning(options =>
         {
             options.AssumeDefaultVersionWhenUnspecified = true;
-            options.DefaultApiVersion = new ApiVersion(1, 0); //same as ApiVersion.Default
+            options.DefaultApiVersion = ApiVersionConstants.V1; //same as ApiVersion.Default
             options.ReportApiVersions = true;
             options.ApiVersionReader = new UrlSegmentApiVersionReader();
         })
@@ -24,7 +53,8 @@ public static class APIVersioningExtensions
         {
             options.GroupNameFormat = "'v'VVV";
             options.SubstituteApiVersionInUrl = true;
-        });
+        })
+        .EnableApiVersionBinding();
 
         return services;
     }

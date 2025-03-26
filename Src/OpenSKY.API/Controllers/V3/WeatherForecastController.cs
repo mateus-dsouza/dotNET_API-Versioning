@@ -8,6 +8,7 @@ namespace OpenSKY.API.Controllers.V3;
 [ApiController]
 [ApiVersion("3.0")]
 [Route("api/v{version:apiVersion}/[controller]")]
+[Tags("Controller")]
 public class WeatherForecastController : ControllerBase
 {
     private readonly IWeatherForecastService _weatherForecastService;

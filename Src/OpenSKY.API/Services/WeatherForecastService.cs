@@ -7,13 +7,14 @@ public sealed class WeatherForecastService : IWeatherForecastService
     [Obsolete]
     public ValueTask<List<WeatherForecast>> GetForecastsAsync()
     {
-        var forecasts = Enumerable.Range(1, 5).Select(index =>
-            new WeatherForecast
-            (
-                DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                Random.Shared.Next(-20, 55),
-                _summaries[Random.Shared.Next(_summaries.Length)]
-            ))
+        var forecasts = Enumerable.Range(1, 5)
+            .Select(index =>
+                new WeatherForecast
+                (
+                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+                    Random.Shared.Next(-20, 55),
+                    _summaries[Random.Shared.Next(_summaries.Length)]
+                ))
             .ToList();
 
         return ValueTask.FromResult(forecasts);

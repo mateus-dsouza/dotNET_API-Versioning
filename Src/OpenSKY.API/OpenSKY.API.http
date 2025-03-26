@@ -1,6 +1,6 @@
-@OpenSKY.API_HostAddress = http://localhost:5137
+@HostAddress = http://localhost:5137
 
-GET {{OpenSKY.API_HostAddress}}/weatherforecast/
+GET {{HostAddress}}/api/v1/weather-forecast
 Accept: application/json
 
 ###
