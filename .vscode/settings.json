@@ -4,5 +4,9 @@
     "Swashbuckle",
     "dotnet",
     "v'VVV"
-  ]
+],
+"cSpell.words": [
+    "openapi"
+],
+"dotnet.defaultSolution": "dotNET_API-Versioning.slnx"
 }

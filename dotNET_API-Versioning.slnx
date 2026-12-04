@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/Src/">
+    <Project Path="Src/CodeLab.APIVersioned.API/CodeLab.APIVersioned.API.csproj" />
+  </Folder>
+</Solution>

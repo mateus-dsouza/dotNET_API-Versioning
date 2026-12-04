@@ -1,0 +1,82 @@
+{
+  "openapi": "3.2.0",
+  "info": {
+    "title": "GetDocument.Insider | v2",
+    "description": "GetDocument Command-line Tool inside man",
+    "version": "2.0"
+  },
+  "paths": {
+    "/api/v2/forecasts/{location}": {
+      "get": {
+        "tags": [
+          "Weather Forecast"
+        ],
+        "summary": "Gets the weather forecast for the next 5 days.",
+        "description": "Retrieves the weather forecast for the upcoming 5 days for the specified location.",
+        "parameters": [
+          {
+            "name": "location",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "WeatherForecast": {
+        "required": [
+          "date",
+          "temperatureC",
+          "summary"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "temperatureC": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Weather Forecast"
+    }
+  ]
+}

@@ -1,16 +1,16 @@
 using System.Reflection;
 using Asp.Versioning;
 
-namespace OpenSKY.API.Infrastructure.APIVersioning;
+namespace CodeLab.APIVersioned.API.Infrastructure.APIVersioning;
 
-public static class ApiVersionConstants
+public static class APIVersions
 {
     public readonly static ApiVersion V1 = new(1, 0);
     public readonly static ApiVersion V2 = new(2, 0);
     public readonly static ApiVersion V3 = new(3, 0);
 
     public static IEnumerable<ApiVersion> AsList()
-        => typeof(ApiVersionConstants)
+        => typeof(APIVersions)
             .GetFields(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)
             .Select(fi => fi.GetValue(null))
             .Cast<ApiVersion>();

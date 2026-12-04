@@ -1,0 +1,100 @@
+{
+  "openapi": "3.2.0",
+  "info": {
+    "title": "GetDocument.Insider | v3",
+    "description": "GetDocument Command-line Tool inside man",
+    "version": "3.0"
+  },
+  "paths": {
+    "/api/v3/forecasts/{location}": {
+      "get": {
+        "tags": [
+          "Weather Forecast"
+        ],
+        "summary": "Gets the weather forecast for the next 5 days.",
+        "description": "Retrieves the weather forecast for the upcoming 5 days for the specified location and temperature in Celsius, Fahrenheit, and Kelvin.",
+        "parameters": [
+          {
+            "name": "location",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "WeatherForecast": {
+        "required": [
+          "date",
+          "temperatureC",
+          "summary"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "temperatureC": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "temperatureF": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Temperature Fahrenheit: (0 °C × 9/5) + 32 = 32 °F",
+            "format": "int32"
+          },
+          "temperatureK": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Temperature Kelvin: 0 °C + 273,15 = 273,15 K",
+            "format": "double"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Weather Forecast"
+    }
+  ]
+}
